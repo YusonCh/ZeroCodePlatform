@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务记录管理器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-tasks"></i> 任务记录管理器</h1>
+            <p class="subtitle">记录、追踪并完成您的日常任务</p>
+        </header>
+
+        <main class="main-content">
+            <section class="task-input-section">
+                <h2>添加新任务</h2>
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="输入任务描述..." maxlength="100">
+                    <button id="addTaskBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> 添加任务
+                    </button>
+                </div>
+                <div class="task-priority">
+                    <label>优先级：</label>
+                    <div class="priority-options">
+                        <input type="radio" id="low" name="priority" value="low" checked>
+                        <label for="low" class="priority-label low">低</label>
+                        
+                        <input type="radio" id="medium" name="priority" value="medium">
+                        <label for="medium" class="priority-label medium">中</label>
+                        
+                        <input type="radio" id="high" name="priority" value="high">
+                        <label for="high" class="priority-label high">高</label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="task-controls">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">全部任务</button>
+                    <button class="filter-btn" data-filter="active">进行中</button>
+                    <button class="filter-btn" data-filter="completed">已完成</button>
+                </div>
+                <div class="stats">
+                    <span id="taskCount">0 个任务</span>
+                    <span id="completedCount">已完成: 0</span>
+                </div>
+            </section>
+
+            <section class="task-list-section">
+                <h2>任务列表</h2>
+                <div class="task-list-container">
+                    <ul id="taskList">
+                        <!-- 任务将通过JavaScript动态添加 -->
+                    </ul>
+                    <div id="emptyState" class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>暂无任务记录</p>
+                        <p>添加您的第一个任务开始吧！</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>任务记录管理器 &copy; <span id="currentYear"></span> - 使用原生HTML/CSS/JS构建</p>
+        </footer>
+    </div>
+
+    <!-- 编辑任务模态框 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑任务</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="editTaskInput" placeholder="编辑任务描述..." maxlength="100">
+                <div class="modal-priority">
+                    <label>优先级：</label>
+                    <div class="priority-options">
+                        <input type="radio" id="edit-low" name="edit-priority" value="low">
+                        <label for="edit-low" class="priority-label low">低</label>
+                        
+                        <input type="radio" id="edit-medium" name="edit-priority" value="medium">
+                        <label for="edit-medium" class="priority-label medium">中</label>
+                        
+                        <input type="radio" id="edit-high" name="edit-priority" value="high">
+                        <label for="edit-high" class="priority-label high">高</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelEditBtn" class="btn btn-secondary">取消</button>
+                <button id="saveEditBtn" class="btn btn-primary">保存更改</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

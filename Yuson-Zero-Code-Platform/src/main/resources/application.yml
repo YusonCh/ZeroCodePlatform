@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: yuson-zero-code-platform
+  # mysql
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/yuson_zero_code
+    username: root
+    # 生产/公开仓库：请改为 password: ${DB_PASSWORD:} 并在 application-local.yml 或环境变量中配置
+    password: QyS209341.
+  profiles:
+    active: local
+
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+
+# springdoc-openapi
+springdoc:
+  group-configs:
+    - group: 'default'
+      packages-to-scan: com.yuson.ZeroCodePlatform.controller
+
+# knife4j
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+
+
+
+
+

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任务记录管理器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-tasks"></i> 任务记录管理器</h1>
+            <p class="subtitle">记录、追踪并完成您的日常任务</p>
+        </header>
+
+        <main class="main-content">
+            <section class="task-input-section">
+                <h2>添加新任务</h2>
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="输入任务描述..." maxlength="100">
+                    <select id="prioritySelect">
+                        <option value="low">低优先级</option>
+                        <option value="medium" selected>中优先级</option>
+                        <option value="high">高优先级</option>
+                    </select>
+                    <button id="addTaskBtn" class="btn-primary">
+                        <i class="fas fa-plus"></i> 添加任务
+                    </button>
+                </div>
+                <div class="task-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="totalTasks">0</span>
+                        <span class="stat-label">总任务</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="pendingTasks">0</span>
+                        <span class="stat-label">待完成</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="completedTasks">0</span>
+                        <span class="stat-label">已完成</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="task-filters">
+                <h2>任务列表</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">全部任务</button>
+                    <button class="filter-btn" data-filter="pending">待完成</button>
+                    <button class="filter-btn" data-filter="completed">已完成</button>
+                </div>
+            </section>
+
+            <section class="task-list-section">
+                <div class="task-list" id="taskList">
+                    <!-- 任务将通过JavaScript动态添加 -->
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>暂无任务</h3>
+                        <p>添加您的第一个任务开始管理您的工作</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>任务记录管理器 &copy; <span id="currentYear"></span> - 使用原生HTML、CSS和JavaScript构建</p>
+        </footer>
+    </div>
+
+    <!-- 任务详情模态框 -->
+    <div class="modal" id="taskDetailModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTaskTitle">任务详情</h2>
+            <div class="modal-body">
+                <p><strong>描述:</strong> <span id="modalTaskDescription"></span></p>
+                <p><strong>优先级:</strong> <span id="modalTaskPriority"></span></p>
+                <p><strong>状态:</strong> <span id="modalTaskStatus"></span></p>
+                <p><strong>创建时间:</strong> <span id="modalTaskCreated"></span></p>
+                <p><strong>完成时间:</strong> <span id="modalTaskCompleted"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
